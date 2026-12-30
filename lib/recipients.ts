@@ -1,4 +1,4 @@
-import type { JSONValue } from "postgres";
+import type postgres from "postgres";
 import { env } from "@/lib/env";
 import { supabaseAdmin } from "@/lib/supabase";
 
@@ -216,7 +216,7 @@ export async function savePreference(input: {
 export async function writeAuditEvent(
   credentialId: string | null,
   eventType: string,
-  metadata: JSONValue = {},
+  metadata: postgres.JSONValue = {},
 ) {
   const { error } = await supabaseAdmin.from("certificate_audit_events").insert({
     credential_id: credentialId,
